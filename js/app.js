@@ -430,7 +430,7 @@ const App = {
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("../service-worker.js")
+      .register("./service-worker.js")
       .then(() => console.log("Offline mode enabled."))
       .catch(error => console.error("Service Worker Error:", error));
   });
