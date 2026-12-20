@@ -1,0 +1,49 @@
+
+/* MIDNIGHT AURORA OS
+   THEME SYSTEM
+*/
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-primary: #0B1020;
+  --bg-secondary: #11182B;
+
+  --surface: rgba(25, 30, 55, 0.72);
+  --surface-hover: rgba(42, 45, 78, 0.85);
+
+  --text-primary: #F3F4FF;
+  --text-secondary: #A2A9C1;
+
+  --border-glass: rgba(167, 148, 255, 0.20);
+
+  --accent: #986BFF;
+  --accent-secondary: #32D9F2;
+
+  --success: #45D6A3;
+  --warning: #F5B84B;
+  --danger: #FF647C;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #F1F3FC;
+  --bg-secondary: #FFFFFF;
+
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-hover: rgba(235, 237, 250, 0.95);
+
+  --text-primary: #17182D;
+  --text-secondary: #666B85;
+
+  --border-glass: rgba(110, 95, 170, 0.18);
+
+  --accent: #7651D9;
+  --accent-secondary: #159DBA;
+
+  --success: #159C70;
+  --warning: #C88A19;
+  --danger: #D94360;
+}
