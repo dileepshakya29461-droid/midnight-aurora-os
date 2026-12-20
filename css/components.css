@@ -1,0 +1,224 @@
+
+/* MIDNIGHT AURORA OS
+   PREMIUM COMPONENT SYSTEM
+*/
+
+/* GLASS CARDS */
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 22px;
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+
+  transition: transform 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 18px;
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+
+  color: var(--text-primary);
+  background: var(--surface);
+
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #986BFF, #527BFF);
+  color: white;
+  border: none;
+
+  box-shadow: 0 4px 20px rgba(152, 107, 255, 0.25);
+}
+
+.btn-success {
+  background: var(--success);
+  color: #071B16;
+  border: none;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+  border: none;
+}
+
+/* NAVIGATION */
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 6px;
+
+  color: var(--text-secondary);
+  border-radius: 12px;
+
+  transition: 0.2s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: var(--text-primary);
+  background: rgba(152, 107, 255, 0.15);
+}
+
+.nav-item.active {
+  border-left: 3px solid var(--accent);
+}
+
+/* INPUT FIELDS */
+
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(152, 107, 255, 0.12);
+}
+
+/* PROGRESS BAR */
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+
+  overflow: hidden;
+  background: var(--surface-hover);
+  border-radius: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  border-radius: inherit;
+
+  transition: width 0.5s ease;
+}
+
+/* STAT CARDS */
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* BADGES */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 10px;
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-success {
+  color: var(--success);
+  background: rgba(69, 214, 163, 0.12);
+}
+
+.badge-warning {
+  color: var(--warning);
+  background: rgba(245, 184, 75, 0.12);
+}
+
+/* DIVIDER */
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-glass);
+  margin: 16px 0;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.35s ease both;
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
