@@ -1,0 +1,128 @@
+
+/* MIDNIGHT AURORA OS
+   RESPONSIVE DESIGN SYSTEM
+*/
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+  body {
+    font-size: 14px;
+  }
+
+  .glass-card {
+    padding: 18px;
+    border-radius: 17px;
+  }
+
+  .dashboard-grid {
+    gap: 14px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+}
+
+/* MOBILE DEVICES */
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: 14px 12px 100px;
+  }
+
+  .glass-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .grid-full,
+  .grid-half,
+  .grid-third,
+  .grid-two-thirds {
+    grid-column: span 2;
+  }
+
+  .stat-value {
+    font-size: 22px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .bottom-navigation {
+    min-height: 65px;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 10px 6px;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .main-content {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .glass-card {
+    padding: 13px;
+  }
+
+  .stat-value {
+    font-size: 19px;
+  }
+
+  .bottom-navigation {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+
+/* LARGE DESKTOP */
+
+@media (min-width: 1400px) {
+  .page-container {
+    max-width: 1600px;
+  }
+
+  .dashboard-grid {
+    gap: 24px;
+  }
+
+  .glass-card {
+    padding: 26px;
+  }
+}
