@@ -1,5 +1,5 @@
-
 import { AuroraDB } from "./database.js";
+import { StudyModule } from "./study.js";
 
 const App = {
   dbReady: false,
