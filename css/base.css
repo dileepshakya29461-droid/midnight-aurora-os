@@ -1,0 +1,82 @@
+
+/* MIDNIGHT AURORA OS
+   BASE DESIGN SYSTEM
+*/
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color-scheme: dark;
+
+  --bg-primary: #0B1020;
+  --bg-secondary: #11182B;
+  --bg-card: rgba(30, 35, 62, 0.65);
+
+  --purple: #986BFF;
+  --cyan: #32D9F2;
+  --blue: #527BFF;
+  --mint: #45D6A3;
+  --amber: #F5B84B;
+
+  --text-primary: #F3F4FF;
+  --text-secondary: #A2A9C1;
+
+  --border-glass: rgba(167, 148, 255, 0.18);
+
+  --radius-card: 20px;
+  --radius-button: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(112, 70, 220, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(24, 170, 210, 0.10),
+      transparent 35%
+    ),
+    var(--bg-primary);
+
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--purple);
+  color: white;
+}
