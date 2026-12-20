@@ -1,11 +1,10 @@
 
-/* =====================================
-   MIDNIGHT AURORA OS
-   MAIN APPLICATION
-   ===================================== */
+import { AuroraDB } from "./database.js";
 
 const App = {
-  init() {
+  dbReady: false,
+
+  async init() {
     this.root = document.getElementById("app");
 
     if (!this.root) {
@@ -15,13 +14,46 @@ const App = {
 
     this.render();
     this.updateDate();
+    await this.initializeDatabase();
+
     console.info("Midnight Aurora OS initialized.");
+  },
+
+  async initializeDatabase() {
+    const status = document.getElementById("system-status");
+
+    try {
+      await AuroraDB.open();
+      this.dbReady = true;
+
+      if (status) {
+        status.textContent = "Database Connected";
+        status.classList.remove("badge-warning");
+        status.classList.add("badge-success");
+      }
+
+      console.info("Local database connected.");
+    } catch (error) {
+      this.dbReady = false;
+      console.error("Database initialization failed:", error);
+
+      if (status) {
+        status.textContent = "Database Unavailable";
+      }
+
+      const message = document.getElementById("database-message");
+
+      if (message) {
+        message.hidden = false;
+        message.textContent =
+          "Local database could not be opened. Check browser storage permissions and reload.";
+      }
+    }
   },
 
   render() {
     this.root.innerHTML = `
       <div class="app-layout">
-
         <main class="main-content">
           <div class="page-container">
 
@@ -33,14 +65,20 @@ const App = {
                 </p>
               </div>
 
-              <div class="badge badge-success">
-                System Ready
+              <div
+                class="badge badge-warning"
+                id="system-status"
+                role="status"
+                aria-live="polite"
+              >
+                Connecting Database...
               </div>
             </header>
 
             <section class="glass-card animate-in">
-
-              <p class="stat-label">WELCOME TO YOUR WORKSPACE</p>
+              <p class="stat-label">
+                WELCOME TO YOUR WORKSPACE
+              </p>
 
               <h2 style="margin: 12px 0;">
                 Your journey starts here.
@@ -59,6 +97,12 @@ const App = {
                 workspace is initialized.
               </p>
 
+              <p
+                class="stat-label"
+                id="database-message"
+                role="alert"
+                hidden
+              ></p>
             </section>
 
             <footer style="
@@ -72,13 +116,13 @@ const App = {
 
           </div>
         </main>
-
       </div>
     `;
   },
 
   updateDate() {
-    const dateElement = document.getElementById("current-date");
+    const dateElement =
+      document.getElementById("current-date");
 
     if (!dateElement) return;
 
